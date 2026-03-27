@@ -1,0 +1,40 @@
+{
+  "name": "deen-prayer",
+  "version": "1.0.0",
+  "description": "The most accurate open-source Islamic prayer time calculation library. 22+ methods, elevation correction, Hijri calendar, Qibla, makruh times, and more.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "prayer-times", "salah", "namaz", "islamic", "muslim",
+    "adhan", "fajr", "dhuhr", "asr", "maghrib", "isha",
+    "qibla", "hijri", "quran", "makkah", "ramadan",
+    "sunrise", "sunset", "astronomical", "solar"
+  ],
+  "author": "deen.in",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deenin/deen-prayer"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.0.0",
+    "ts-jest": "^29.3.0"
+  },
+  "dependencies": {}
+}
