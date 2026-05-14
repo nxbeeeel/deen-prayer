@@ -14,6 +14,22 @@ export { getMethodParameters, listMethods, shadowLength, type MethodInfo } from 
 // Qibla direction
 export { qiblaDirection, distanceToKaaba, qiblaCompassDirection, isAlignedWithQibla } from './qibla/direction';
 
+// Compass utilities — magnetic↔true conversion, interference detection,
+// tilt-compensated heading (Freescale AN4248). Use these to wire a real
+// magnetometer into a Qibla compass UI.
+export {
+  magneticToTrue,
+  trueToMagnetic,
+  magneticFieldMagnitude,
+  classifyFieldMagnitude,
+  tiltCompensatedHeading,
+  angleDelta,
+  EARTH_FIELD_MIN_UT,
+  EARTH_FIELD_MAX_UT,
+  type Vector3,
+  type FieldStatus,
+} from './compass';
+
 // Hijri calendar
 export { toHijri, toGregorian, getHijriMonthName, getHijriMonths, isHijriLeapYear, hijriMonthDays } from './hijri/converter';
 export { getAllEvents, getEventsForMonth, getEventsForDate, getTodaysEvents, getUpcomingEvents, getRecommendedFastingDays } from './hijri/events';

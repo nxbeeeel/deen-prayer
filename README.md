@@ -9,6 +9,7 @@ The most comprehensive open-source Islamic prayer time library. Zero dependencie
 - **Hijri calendar** — Gregorian ↔ Hijri conversion using Umm al-Qura (via Intl API) with arithmetic fallback
 - **Islamic events** — Eid, Ramadan, Ashura, Laylat al-Qadr, Day of Arafah, and more
 - **Qibla direction** — bearing + distance to Kaaba with compass helpers
+- **Compass utilities** — magnetic↔true heading conversion, magnetometer interference detection, tilt-compensated heading (Freescale AN4248 / cross-product rotation-matrix). Wire your magnetometer straight into a Qibla UI.
 - **Makruh times** — forbidden prayer periods (sunrise, zenith, sunset)
 - **Duha/Ishraq** — forenoon prayer window
 - **Sunnah times** — middle of night, last third, tahajjud
@@ -47,6 +48,51 @@ console.log(`${hijri.day} ${hijri.monthName} ${hijri.year}`);
 const bearing = qiblaDirection({ latitude: 40.7128, longitude: -74.0060 });
 console.log(`Qibla: ${bearing.toFixed(1)}°`); // ~58.5°
 ```
+
+## Building a Compass UI
+
+The Qibla bearing is in **true-north** degrees, but every mobile
+magnetometer reports **magnetic-north**. Without correction your compass
+arrow will be off by 2–17° depending on region. Wire it up like this:
+
+```ts
+import {
+  qiblaDirection,
+  tiltCompensatedHeading,
+  magneticToTrue,
+  classifyFieldMagnitude,
+  magneticFieldMagnitude,
+  angleDelta,
+} from 'deen-prayer';
+
+// Each sensor frame from your runtime (expo-sensors, Web Generic Sensor
+// API, Core Motion, Android SensorManager — anything that gives you raw
+// x/y/z samples).
+function onSensorFrame(accel, mag, declination /* from NOAA / WMM */) {
+  // 1. Sanity-check the magnetometer.
+  const fieldStatus = classifyFieldMagnitude(magneticFieldMagnitude(mag));
+  if (fieldStatus !== 'ok') {
+    // Show a "move away from metal / calibrate" hint.
+    return;
+  }
+
+  // 2. Tilt-compensated heading (degrees from magnetic north).
+  const magneticHeading = tiltCompensatedHeading(accel, mag);
+
+  // 3. Convert to true north.
+  const trueHeading = magneticToTrue(magneticHeading, declination);
+
+  // 4. Compute the arrow direction.
+  const qibla = qiblaDirection(userCoords);
+  const arrowOffset = angleDelta(trueHeading, qibla); // signed, shortest
+
+  // Rotate your Qibla arrow by `arrowOffset` degrees.
+}
+```
+
+See [`ROADMAP.md`](ROADMAP.md#1-magnetic-declination-submodule-deen-prayerdeclination)
+for the upcoming `deen-prayer/declination` submodule that will provide the
+WMM 2025 declination data so you don't need a separate dependency.
 
 ## Calculation Methods
 
