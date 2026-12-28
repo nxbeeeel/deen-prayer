@@ -432,3 +432,38 @@ export function calculatePrayerTimes(
     },
   };
 }
+
+/** Options shared by every method in {@link compareCalculationMethods}. */
+export type CompareCalculationMethodsOptions = Omit<CalculateOptions, 'method'>;
+
+/**
+ * Calculate one place and day with several methods, side by side.
+ *
+ * Returns one full `PrayerTimesResult` per method name, in the order given,
+ * so the `estimated` marks and any `null` times are kept exactly as
+ * `calculatePrayerTimes` returns them for that method. The shared options
+ * (madhab, adjustments, and so on) apply to every method. An empty list
+ * returns an empty array.
+ *
+ * @example
+ * ```ts
+ * import { compareCalculationMethods } from 'prayer-times-kit';
+ *
+ * const results = compareCalculationMethods(
+ *   { latitude: 51.5074, longitude: -0.1278 },
+ *   new Date(2026, 5, 21),
+ *   ['MuslimWorldLeague', 'NorthAmerica']
+ * );
+ * for (const result of results) {
+ *   console.log(result.method, result.fajr, result.isha, result.estimated);
+ * }
+ * ```
+ */
+export function compareCalculationMethods(
+  coords: Coordinates,
+  date: Date,
+  methods: readonly CalculationMethodName[],
+  options: CompareCalculationMethodsOptions = {}
+): PrayerTimesResult[] {
+  return methods.map((method) => calculatePrayerTimes(coords, date, { ...options, method }));
+}

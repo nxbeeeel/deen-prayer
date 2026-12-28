@@ -167,6 +167,26 @@ and the official minute adjustments, have not been checked.
 Only the calendar day of the date counts, not the time of day. `coords` can also take `elevation`, in
 metres **above the surrounding horizon, NOT above sea level**: read [Elevation](docs/elevation.md) first.
 
+### Comparing methods
+
+`compareCalculationMethods(coords, date, methods, options?)` calculates one place and day with
+several methods and returns one full result per method, in the order given. The `estimated` marks
+and any `null` times are kept, and the shared options apply to every method.
+
+```ts
+import { compareCalculationMethods } from 'prayer-times-kit';
+
+const london = { latitude: 51.5074, longitude: -0.1278 };
+const results = compareCalculationMethods(london, new Date(2026, 5, 21), [
+  'MuslimWorldLeague',
+  'NorthAmerica',
+]);
+
+for (const result of results) {
+  console.log(result.method, result.fajr, result.isha, result.estimated);
+}
+```
+
 ## High latitudes
 
 Far from the equator, twilight may never end in summer, and inside the polar circles the sun may not

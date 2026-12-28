@@ -7,7 +7,12 @@
 // ---------------------------------------------------------------------------
 
 // Core prayer time calculation
-export { calculatePrayerTimes, type CalculateOptions } from './prayer/calculator';
+export {
+  calculatePrayerTimes,
+  compareCalculationMethods,
+  type CalculateOptions,
+  type CompareCalculationMethodsOptions,
+} from './prayer/calculator';
 export { getMethodParameters, listMethods, shadowLength, type MethodInfo } from './prayer/methods';
 
 // Qibla direction
