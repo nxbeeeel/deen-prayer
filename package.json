@@ -1,6 +1,6 @@
 {
   "name": "prayer-times-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Islamic prayer times for JavaScript and TypeScript, with Qibla direction, Hijri calendar and fasting times.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
