@@ -8,7 +8,6 @@ Nothing here has a promised date.
 - Official sources for the method presets and minute offsets marked "unverified".
 - Tests against timetables published by mosques and governments, with the differences written down.
 - Prayer names in more languages.
-- A helper that shows several methods side by side for one place and day.
 
 ## Ideas for later
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+- `compareCalculationMethods` calculates one place and day with several methods and returns the results
+  side by side, with the estimate marks and null times of each method kept. The type
+  `CompareCalculationMethodsOptions` is exported too. Contributed by arry043 (#12).
+
+Existing functions and their results have not changed.
+
 ## 1.0.0
 
 **Calculated times and types have changed.**
